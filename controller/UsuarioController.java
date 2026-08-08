@@ -25,4 +25,29 @@ public class UsuarioController {
     public List<UsuarioEntity> listarUsuarios(){
         return comandos.findAll();
     }
+
+    @PutMapping("/{id}")
+    public  UsuarioEntity atualizarUsuario(
+          @PathVariable Integer id,
+          @RequestBody UsuarioEntity usuarioAtualizado
+
+    ) {
+
+        UsuarioEntity usuarioAtual = comandos.findById(id).orElseThrow();
+
+
+        usuarioAtual.setNome(usuarioAtualizado.getNome());
+        usuarioAtual.setEmail(usuarioAtualizado.getEmail());
+        return comandos.save(usuarioAtual);
+    }
+
+    @DeleteMapping("/{id}")
+    public String apagarUsuario(
+            @PathVariable Integer id
+    ){
+
+        UsuarioEntity pessoa = comandos.findById(id).orElseThrow();
+        return " Usuario "+pessoa.getNome()+" deletado com sucesso ";
+    }
+
 }
